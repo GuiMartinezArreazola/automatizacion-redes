@@ -1,0 +1,37 @@
+[
+    {
+        "id": 1,
+        "nombre": "R1",
+        "tipo": "Router",
+        "ip": "192.168.2.1",
+        "estado": "Activo"
+    },
+    {
+        "id": 2,
+        "nombre": "R2",
+        "tipo": "Router",
+        "ip": "192.168.2.2",
+        "estado": "Activo"
+    },
+    {
+        "id": 3,
+        "nombre": "Switch1",
+        "tipo": "Switch Ethernet",
+        "ip": "",
+        "estado": "Activo"
+    },
+    {
+        "id": 4,
+        "nombre": "NetworkAutomation-4",
+        "tipo": "Linux",
+        "ip": "",
+        "estado": "Activo"
+    },
+    {
+        "id": 5,
+        "nombre": "NAT1",
+        "tipo": "NAT",
+        "ip": "",
+        "estado": "Activo"
+    }
+]
