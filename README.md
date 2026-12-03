@@ -226,3 +226,130 @@ Consulta el desarrollo completo en [`docs/practica-04/README.md`](docs/practica-
 Esta práctica permitió reconocer la importancia de consultar fuentes confiables, comprobar las soluciones antes de aplicarlas y documentar los hallazgos para facilitar el trabajo colaborativo en las siguientes etapas del proyecto.
 
 El problema de búsqueda de dispositivos se utilizó como un caso hipotético para proponer una estrategia de investigación; no implica que el programa haya sido modificado ni que se haya comprobado una solución.
+
+
+
+---
+
+# Práctica 11-12: Pruebas, validación y presentación del sistema de automatización
+
+**Integrantes:** Erik Meléndez Escobedo, Lázaro Ezequiel Escamilla Mendoza, Guillermo Martínez Arreazola  
+**Grupo:** 3IRI2V  
+**Estado:** Completada. Cierre del proyecto integrador.
+
+## Nombre del sistema
+Sistema de Automatización y Gestión de Infraestructura de Red.
+
+## Problema que busca resolver
+Administrar manualmente los dispositivos de una red es lento y propenso a errores. El sistema
+automatiza tareas sobre una red simulada en GNS3 mediante scripts de Python y centraliza la
+información de los dispositivos en una API REST.
+
+## Objetivo general
+Integrar las topologías de red simuladas, los scripts de automatización y una API REST con Flask
+para gestionar la información de los dispositivos, validando su funcionamiento con Postman y el
+manejo de errores.
+
+## Arquitectura y componentes
+| Componente | Descripción | Ubicación |
+|---|---|---|
+| Infraestructura simulada | Topologías de red construidas en GNS3 | `docs/practica-02/` |
+| Scripts de automatización | Scripts de Python para routers por Telnet | `src/` y `docs/practica-06/` |
+| Gestión de datos | Lectura y escritura de dispositivos en JSON | `data/dispositivos.json`, `src/gestion_datos.py` |
+| API REST | Aplicación Flask con operaciones CRUD | `src/api/app.py` |
+| Pruebas | Pruebas unitarias y pruebas de la API con Postman | `tests/`, `docs/practica-11-12/` |
+
+## Herramientas utilizadas
+Python 3.11, Flask, GNS3 con VMware, Postman, Git y GitHub, Visual Studio Code.
+
+## Instalación y ejecución
+1. Clonar el repositorio:
+   ```powershell
+   git clone https://github.com/GuiMartinezArreazola/automatizacion-redes.git
+   cd automatizacion-redes
+   ```
+2. Crear y activar el entorno virtual:
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+   Si PowerShell bloquea la ejecución de scripts:
+   ```powershell
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+   ```
+3. Instalar las dependencias:
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
+4. Ejecutar la API:
+   ```powershell
+   python src/api/app.py
+   ```
+   El servidor queda disponible en `http://127.0.0.1:5000`.
+
+## Descripción de los scripts
+| Script | Función |
+|---|---|
+| `src/api/app.py` | API REST con Flask: operaciones CRUD y manejo de errores |
+| `src/dispositivos.py` | Representa dispositivos de red (routers y switches) con diccionarios, listas y funciones |
+| `src/gestion_datos.py` | Lee y guarda la información de los dispositivos en formato JSON |
+| `src/automatizacion_telnet.py` | Automatiza tareas en los routers por Telnet |
+| `src/hola_mundo.py` | Script de prueba del entorno de Python |
+| `tests/test_gestion_datos.py` | Pruebas unitarias de la gestión de datos |
+
+## Endpoints de la API
+Dirección base: `http://127.0.0.1:5000`
+
+| Método | Endpoint | Descripción | Código de éxito |
+|---|---|---|---|
+| GET | `/api/dispositivos` | Consulta todos los dispositivos | 200 |
+| GET | `/api/dispositivos/<id>` | Consulta un dispositivo | 200 |
+| POST | `/api/dispositivos` | Registra un dispositivo | 201 |
+| PUT | `/api/dispositivos/<id>` | Actualiza un dispositivo | 200 |
+| DELETE | `/api/dispositivos/<id>` | Elimina un dispositivo | 200 |
+
+Ejemplo de cuerpo para POST y PUT:
+```json
+{
+    "nombre": "Switch2",
+    "tipo": "Switch Ethernet",
+    "ip": "192.168.2.10",
+    "estado": "Activo"
+}
+```
+
+### Manejo de errores
+| Situación | Código | Mensaje |
+|---|---|---|
+| Dispositivo inexistente (GET, PUT, DELETE) | 404 | Dispositivo no encontrado |
+| Campos obligatorios faltantes | 400 | Los campos nombre, tipo e ip son obligatorios |
+| JSON inválido | 400 | El formato de los datos es incorrecto |
+| Método no permitido | 405 | El método HTTP no está permitido en este endpoint |
+
+## Pruebas realizadas
+Las pruebas se hicieron con Postman. Las evidencias están en
+[`docs/practica-11-12/evidencias/`](docs/practica-11-12/evidencias/)
+
+| No. | Prueba | Esperado | Obtenido | Clasificación |
+|---|---|---|---|---|
+| 1 | Consultar dispositivos | 200 OK | 200 OK | Exitosa |
+| 2 | Consultar dispositivo existente | 200 OK | 200 OK | Exitosa |
+| 3 | Registrar dispositivo | 201 Created | 201 Created | Exitosa |
+| 4 | Actualizar dispositivo | 200 OK | 200 OK | Exitosa |
+| 5 | Eliminar dispositivo | 200 OK o 204 | 200 OK | Exitosa |
+| 6 | Consultar dispositivo inexistente | 404 | 404 | Exitosa |
+| 7 | Registrar información incompleta | 400 | 400 | Exitosa |
+| 8 | Enviar JSON inválido | 400 | 400 | Exitosa |
+| 9 | Método no permitido | 405 | 405 | Exitosa |
+| 10 | Actualizar dispositivo inexistente | 404 | 404 | Exitosa |
+
+Para actualizar y eliminar se usó el dispositivo con ID 7, creado durante la prueba de registro,
+para no alterar los datos originales.
+
+## Resultados y conclusiones
+Se comprobó que la API responde correctamente en las cinco operaciones CRUD y que los errores se
+manejan de forma controlada, con respuestas en JSON y el código HTTP adecuado. El sistema integra
+la infraestructura simulada en GNS3, los scripts de Python, el archivo de datos JSON y la API REST.
+
+Como mejoras futuras se proponen agregar autenticación a la API, reemplazar el archivo JSON por una
+base de datos y conectar la API directamente con los dispositivos de la red simulada.

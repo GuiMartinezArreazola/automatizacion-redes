@@ -33,5 +33,12 @@
         "tipo": "NAT",
         "ip": "",
         "estado": "Activo"
+    },
+    {
+        "nombre": "Switch2",
+        "tipo": "Switch Ethernet",
+        "ip": "192.168.2.10",
+        "estado": "Activo",
+        "id": 6
     }
 ]
